@@ -1,0 +1,2 @@
+{"schema":"pathframe.transition/v1","id":"pathframe-demo-review-initial","timestamp":"2026-10-25T10:54:10.143361519Z","actor":"system","action":"initialize","change":"pathframe-demo-review","target":"exploring"}
+{"schema":"pathframe.transition/v1","id":"54fb3d93ceda5f9d867b40474d1cb130","timestamp":"2026-10-25T10:54:10.146748326Z","actor":"brain","action":"plan","change":"pathframe-demo-review","source":"exploring","target":"planning","reason":"planning artifacts created"}
