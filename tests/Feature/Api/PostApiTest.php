@@ -24,7 +24,9 @@ it('shows a post with its comments', function () {
 });
 
 it('allows a guest to create a post', function () {
-    $this->postJson('/api/posts', [
+    $token = $this->postJson('/api/guest-identities')->assertCreated()->json('guest_token');
+
+    $this->withHeader('X-Guest-Token', $token)->postJson('/api/posts', [
         'author_name' => 'Guest Writer',
         'title' => 'A first post',
         'body' => 'Post content',
@@ -36,9 +38,10 @@ it('allows a guest to create a post', function () {
 });
 
 it('allows a guest to comment on an existing post', function () {
+    $token = $this->postJson('/api/guest-identities')->assertCreated()->json('guest_token');
     $post = Post::factory()->create();
 
-    $this->postJson("/api/posts/{$post->id}/comments", [
+    $this->withHeader('X-Guest-Token', $token)->postJson("/api/posts/{$post->id}/comments", [
         'author_name' => 'Guest Reader',
         'body' => 'A response',
     ])->assertCreated()
@@ -52,17 +55,21 @@ it('allows a guest to comment on an existing post', function () {
 });
 
 it('rejects invalid post and comment input', function () {
-    $this->postJson('/api/posts', [])->assertUnprocessable()
+    $token = $this->postJson('/api/guest-identities')->assertCreated()->json('guest_token');
+
+    $this->withHeader('X-Guest-Token', $token)->postJson('/api/posts', [])->assertUnprocessable()
         ->assertJsonValidationErrors(['author_name', 'title', 'body']);
 
     $post = Post::factory()->create();
 
-    $this->postJson("/api/posts/{$post->id}/comments", [])->assertUnprocessable()
+    $this->withHeader('X-Guest-Token', $token)->postJson("/api/posts/{$post->id}/comments", [])->assertUnprocessable()
         ->assertJsonValidationErrors(['author_name', 'body']);
 });
 
 it('returns not found when commenting on a missing post', function () {
-    $this->postJson('/api/posts/9999/comments', [
+    $token = $this->postJson('/api/guest-identities')->assertCreated()->json('guest_token');
+
+    $this->withHeader('X-Guest-Token', $token)->postJson('/api/posts/9999/comments', [
         'author_name' => 'Guest Reader',
         'body' => 'A response',
     ])->assertNotFound();

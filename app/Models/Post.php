@@ -14,6 +14,8 @@ class Post extends Model
         'author_name',
         'title',
         'body',
+        'guest_identity_id',
+        'user_id',
     ];
 
     public function comments(): HasMany

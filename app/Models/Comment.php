@@ -13,6 +13,8 @@ class Comment extends Model
     protected $fillable = [
         'author_name',
         'body',
+        'guest_identity_id',
+        'user_id',
     ];
 
     public function post(): BelongsTo
